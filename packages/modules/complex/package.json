@@ -1,6 +1,6 @@
 {
   "name": "@zikojs/complex",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "A collection of easing functions for animations, transitions, interpolation, and motion-based effects.",
   "keywords": [
     "zikojs",
@@ -38,7 +38,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "ziko": "catalog:",
-    "@zikojs/random": "workspace:*"
+    "@zikojs/random": "workspace:*",
+    "ziko": "catalog:"
   }
 }
