@@ -1,5 +1,5 @@
-import { base2base } from "../discret/bitwise/conversions/index.js";
-import { accum_sum } from "../stats";
+import { base2base } from "@zikojs/discret/bitwise/conversions/index.js";
+import { accum_sum } from "@zikojs/stats";
 
 export class Random {
     static int(a, b){

@@ -21,7 +21,7 @@ import {
     vstack
 } from "./helpers/index.js";
 import { mapfun } from 'ziko/math/mapfun';
-import { Random } from '../random/index.js';
+import { Random } from '@zikojs/random';
 
 if (typeof globalThis !== 'undefined') {
     globalThis.closeComplex = (z, a, b) => {

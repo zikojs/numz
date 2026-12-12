@@ -1,5 +1,5 @@
-import { Complex } from 'ziko/math/complex';
-import { add, mul} from 'ziko/math/functions'
+import { Complex } from '@zikojs/complex';
+import { add, mul} from 'ziko/math/arithmetic'
 export function conv2(signal, kernel, mode = 'full', boundary = 'fill', fillValue = 0) {
     const isMatix = signal?.isMatix?.() || kernel?.isMatix?.();
     const signalRows = signal.length;

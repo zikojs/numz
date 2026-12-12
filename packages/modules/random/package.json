@@ -37,6 +37,8 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "ziko": "catalog:"
+    "ziko": "catalog:",
+    "@zikojs/stats" : "workspace:*",
+    "@zikojs/discret" : "workspace:*"
   }
 }

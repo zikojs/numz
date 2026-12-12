@@ -1,4 +1,4 @@
-import { Complex } from '../../complex/index.js';
+import { Complex } from '@zikojs/complex';
 import { add, mul} from 'ziko/math/arithmetic'
 
 // const nextPow2 = n => 1 << Math.ceil(Math.log2(n));

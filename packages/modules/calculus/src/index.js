@@ -1,6 +1,6 @@
 export * from './derivative/index.js'
 export * from './integral/index.js'
-import { factorial } from "../discret";
+import { factorial } from "@zikojs/discret";
 export const taylor_series = (f, x0, n=5, h=1e-5) => {
     let sum=0;
     for(let i=0;i<=n;i++){

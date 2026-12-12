@@ -1,4 +1,4 @@
-import { Complex } from '../../complex/index.js' 
+import { Complex } from '@zikojs/complex' 
 import { fft, dft } from './fft.js'; 
 import { isPow2 } from './utils/index.js';
 
