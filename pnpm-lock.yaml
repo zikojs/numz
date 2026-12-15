@@ -181,8 +181,8 @@ importers:
         specifier: ^0.9.6
         version: 0.9.6
       '@zikojs/notebook':
-        specifier: ^0.16.2
-        version: 0.16.2
+        specifier: 0.18.0
+        version: 0.18.0
       '@zikojs/notebook-vite-resolver':
         specifier: ^0.1.11
         version: 0.1.11
@@ -762,11 +762,11 @@ packages:
   '@zikojs/notebook-vite-resolver@0.1.11':
     resolution: {integrity: sha512-h6Tg9MKkzViXW+F6A22IrYqPebf3diiSfSO5Og77uQedn8g1lCodNmdcbh44lCaJwCYxwfifl2FZj6mkDypDAA==}
 
-  '@zikojs/notebook@0.16.2':
-    resolution: {integrity: sha512-q7b7ilemQ7VaXjHU/e7o4tMI7GDSzrgZ9of8kPXmarG5StSOx2KTuB3IexYusJ2PjHLhT4av9QYKieVM5a82FA==}
+  '@zikojs/notebook@0.18.0':
+    resolution: {integrity: sha512-ywxrNofP6Np4gBEwxrVFKm9i/Fcn28YtVLtrC8vz0AePkx6v8Hb+nfdQ5uv/oqnb1VwpRUtby4sfAbH1IY9HQA==}
 
-  acorn@8.19.1:
-    resolution: {integrity: sha512-mInUbZ0iZgx5X8kwOZ+LK7J5K/B4Ykb9KSZ63JVNFtbyFH2k7yj+dsjntynqwms6O3q9ck37mK22aDRoqi7+KA==}
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -1716,7 +1716,7 @@ snapshots:
     dependencies:
       ziko: 2.0.0-rc.16
 
-  '@zikojs/notebook@0.16.2':
+  '@zikojs/notebook@0.18.0':
     dependencies:
       '@codemirror/autocomplete': 6.20.4
       '@codemirror/commands': 6.11.2
@@ -1728,7 +1728,7 @@ snapshots:
       '@lezer/highlight': 1.2.5
       '@zikojs/console': 0.9.6
       '@zikojs/lucide': 1.1.3
-      acorn: 8.19.1
+      acorn: 8.19.2
       codemirror: 6.0.2
       rehype-stringify: 10.0.1
       remark: 15.0.1
@@ -1738,7 +1738,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  acorn@8.19.1: {}
+  acorn@8.19.2: {}
 
   assertion-error@2.0.1: {}
 
@@ -2275,7 +2275,7 @@ snapshots:
   terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
-      acorn: 8.19.1
+      acorn: 8.19.2
       commander: 2.20.3
       source-map-support: 0.5.21
 

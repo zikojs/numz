@@ -11,3 +11,6 @@ allowBuilds:
 catalog:
   ziko: latest
   vitest: latest
+
+minimumReleaseAgeExclude:
+  - "@zikojs/notebook@0.17.0 || 0.17.1"
