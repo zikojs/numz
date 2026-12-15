@@ -1,6 +1,6 @@
 import { Random } from "@zikojs/random";
 import { complex_constructor } from "./helpers/index.js";
-class Complex{
+export class Complex{
     constructor(a = 0, b = 0) {
         [
             this.a,
@@ -80,6 +80,24 @@ class Complex{
             Math.sin(phi)
         );
     }
+    static add(a, ...c) {
+        return new Complex(a).add(...c);
+    }
+    static sub(a, ...c) {
+        return new Complex(a).sub(...c);
+    }
+    static mul(a, ...c) {
+        return new Complex(a).mul(...c);
+    }
+    static div(a, ...c) {
+        return new Complex(a).div(...c);
+    }
+    static modulo(a, ...c) {
+        return new Complex(a).modulo(...c);
+    }
+    static pow(a, ...c) {
+        return new Complex(a).pow(...c);
+    }
     get conj() {
         return new Complex(this.a, -this.b);
     }
@@ -136,22 +154,22 @@ class Complex{
         return this;
     }
     pow(...c){
-  let {z,phi}=this;
-  for(let i=0;i<c.length;i++){
-    if(typeof c[i]==="number") c[i]=new Complex(c[i],0);
-    const r=z;
-    const angle=phi;
-    const exponent=c[i];
-    const logR=Math.log(r);
-    const newZ=Math.exp(exponent.a*logR-exponent.b*angle);
-    const newPhi=exponent.b*logR+exponent.a*angle;
-    z=newZ;
-    phi=newPhi;
-  }
-  this.a=z*Math.cos(phi);
-  this.b=z*Math.sin(phi);
-  return this;
-}
+        let {z,phi}=this;
+        for(let i=0;i<c.length;i++){
+            if(typeof c[i]==="number") c[i]=new Complex(c[i],0);
+            const r=z;
+            const angle=phi;
+            const exponent=c[i];
+            const logR=Math.log(r);
+            const newZ=Math.exp(exponent.a*logR-exponent.b*angle);
+            const newPhi=exponent.b*logR+exponent.a*angle;
+            z=newZ;
+            phi=newPhi;
+        }
+        this.a=z*Math.cos(phi);
+        this.b=z*Math.sin(phi);
+        return this;
+    }
     get expo() {
         return [this.z, this.phi];
     }
@@ -187,7 +205,7 @@ class Complex{
         );
     }
 }
-const complex=(a,b)=>{
+export const complex=(a,b)=>{
   if((a instanceof Array||ArrayBuffer.isView(a)) &&
      (b instanceof Array||ArrayBuffer.isView(b)))
     return Array.from(a,(n,i)=>complex(n,b[i]));
@@ -200,4 +218,3 @@ const complex=(a,b)=>{
 
   return new Complex(a,b)
 }
-export{complex,Complex}

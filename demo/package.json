@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@zikojs/console": "^0.9.6",
-    "@zikojs/notebook": "^0.16.2",
+    "@zikojs/notebook": "0.18.0",
     "@zikojs/notebook-vite-resolver": "^0.1.11",
     "numz": "workspace:*",
     "ziko": "catalog:"

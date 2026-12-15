@@ -180,6 +180,54 @@ export declare class Complex {
     ): Complex;
 
     /**
+     * Adds complex numbers without mutating any operand.
+     */
+    static add(
+        a: number | Complex,
+        ...c: (number | Complex)[]
+    ): Complex;
+
+    /**
+     * Subtracts complex numbers without mutating any operand.
+     */
+    static sub(
+        a: number | Complex,
+        ...c: (number | Complex)[]
+    ): Complex;
+
+    /**
+     * Multiplies complex numbers without mutating any operand.
+     */
+    static mul(
+        a: number | Complex,
+        ...c: (number | Complex)[]
+    ): Complex;
+
+    /**
+     * Divides complex numbers without mutating any operand.
+     */
+    static div(
+        a: number | Complex,
+        ...c: (number | Complex)[]
+    ): Complex;
+
+    /**
+     * Computes modulo without mutating any operand.
+     */
+    static modulo(
+        a: number | Complex,
+        ...c: (number | Complex)[]
+    ): Complex;
+
+    /**
+     * Raises a complex number to a power without mutating any operand.
+     */
+    static pow(
+        a: number | Complex,
+        ...c: (number | Complex)[]
+    ): Complex;
+
+    /**
      * Generates random complex numbers.
      */
     static readonly random: {
