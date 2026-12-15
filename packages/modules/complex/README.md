@@ -6,26 +6,28 @@ Part of the **Numz** ecosystem, also available as a standalone package.
 
 ## Installation
 
-Install the standalone package using your preferred package manager:
-
-- npm : 
+**npm**
 ```bash
-npm i @zikojs/complex
+npm install @zikojs/complex
 ```
-- pnpm :
+
+**pnpm**
 ```bash
 pnpm add @zikojs/complex
 ```
-- yarn : 
+
+**yarn**
 ```bash
 yarn add @zikojs/complex
 ```
 
 Alternatively, install `numz` to use Complex as one of its modules:
 
-## Import
+```bash
+npm install numz
+```
 
-The module is available through two import paths.
+## Import
 
 **Standalone package:**
 
@@ -43,17 +45,7 @@ Both provide the same API.
 
 ## Introduction
 
-A complex number is represented in Cartesian form:
-
-\[
-c = a + bi
-\]
-
-Where:
-
-- \(a\) is the real part.
-- \(b\) is the imaginary part.
-- \(i\) is the imaginary unit, where \(i^2 = -1\).
+A complex number consists of a real part and an imaginary part.
 
 Create a complex number using the `Complex` constructor or the `complex()` factory:
 
@@ -144,11 +136,7 @@ Both `a` and `b` are mutable properties.
 
 ### `z`
 
-Returns the magnitude (modulus):
-
-\[
-z = |c| = \sqrt{a^2+b^2}
-\]
+Returns the magnitude of the complex number.
 
 ```js
 const c = new Complex(3, 4);
@@ -158,11 +146,7 @@ console.log(c.z); // 5
 
 ### `phi`
 
-Returns the phase angle in radians:
-
-\[
-\phi = \operatorname{atan2}(b,a)
-\]
+Returns the phase angle in radians.
 
 ```js
 const c = new Complex(3, 4);
@@ -172,11 +156,7 @@ console.log(c.phi);
 
 ### `conj`
 
-Returns the complex conjugate:
-
-\[
-\overline{c}=a-bi
-\]
+Returns the complex conjugate as a new `Complex` instance without modifying the original.
 
 ```js
 const c = new Complex(3, 4);
@@ -184,15 +164,9 @@ const c = new Complex(3, 4);
 console.log(c.conj.toString()); // "3-4*i"
 ```
 
-Returns a new `Complex` instance without modifying the original.
-
 ### `inv`
 
-Returns the normalized conjugate according to the current implementation:
-
-\[
-\frac{\overline{c}}{|c|}
-\]
+Returns the normalized conjugate according to the current implementation.
 
 ```js
 const c = new Complex(3, 4);
@@ -200,15 +174,11 @@ const c = new Complex(3, 4);
 console.log(c.inv.toString()); // "0.6-0.8*i"
 ```
 
-Note: This is not the conventional multiplicative inverse. The mathematical inverse is \(\overline{c}/|c|^2\).
+**Note:** This is not the conventional multiplicative inverse.
 
 ### `expo`
 
-Returns the polar representation as a two-element array:
-
-\[
-[z,\phi]
-\]
+Returns the polar representation as a two-element array containing the magnitude and phase.
 
 ```js
 const c = new Complex(3, 4);
@@ -238,7 +208,7 @@ console.log(c.cbrt);
 
 ### `log`
 
-Returns `complex(this.z, this.phi)` in the current implementation.
+Returns a complex value constructed from the magnitude and phase of the original number.
 
 ```js
 const c = new Complex(3, 4);
@@ -246,15 +216,11 @@ const c = new Complex(3, 4);
 console.log(c.log);
 ```
 
-Note: This is currently a magnitude-phase representation, not the conventional complex logarithm.
+**Note:** This is not the conventional complex logarithm.
 
 ### `cos`
 
-Returns the complex cosine:
-
-\[
-\cos(a+bi)=\cos(a)\cosh(b)-i\sin(a)\sinh(b)
-\]
+Returns the complex cosine.
 
 ```js
 const c = new Complex(1, 2);
@@ -264,11 +230,7 @@ console.log(c.cos);
 
 ### `sin`
 
-Returns the complex sine:
-
-\[
-\sin(a+bi)=\sin(a)\cosh(b)+i\cos(a)\sinh(b)
-\]
+Returns the complex sine.
 
 ```js
 const c = new Complex(1, 2);
@@ -278,13 +240,7 @@ console.log(c.sin);
 
 ### `tan`
 
-Returns the complex tangent:
-
-\[
-\tan(a+bi)=
-\frac{\sin(2a)}{\cos(2a)+\cosh(2b)}
-+i\frac{\sinh(2b)}{\cos(2a)+\cosh(2b)}
-\]
+Returns the complex tangent.
 
 ```js
 const c = new Complex(1, 2);
@@ -310,10 +266,6 @@ Arithmetic instance methods mutate the current instance and return `this`, allow
 
 Adds one or more real or complex numbers.
 
-\[
-(a+bi)+(x+yi)=(a+x)+(b+y)i
-\]
-
 ```js
 const c = new Complex(2, 3);
 
@@ -326,10 +278,6 @@ console.log(c.toString()); // "7+5*i"
 
 Subtracts one or more real or complex numbers.
 
-\[
-(a+bi)-(x+yi)=(a-x)+(b-y)i
-\]
-
 ```js
 const c = new Complex(5, 7);
 
@@ -340,11 +288,7 @@ console.log(c.toString()); // "2+4*i"
 
 ### `mul(...c)`
 
-Multiplies complex numbers using polar representation.
-
-\[
-c_1c_2=z_1z_2e^{i(\phi_1+\phi_2)}
-\]
+Multiplies complex numbers using their polar representations.
 
 ```js
 const c = new Complex(2, 3);
@@ -356,13 +300,7 @@ The result is rounded to 8 decimal places.
 
 ### `div(...c)`
 
-Divides complex numbers using polar representation.
-
-\[
-\frac{c_1}{c_2}
-=
-\frac{z_1}{z_2}e^{i(\phi_1-\phi_2)}
-\]
+Divides complex numbers using their polar representations.
 
 ```js
 const c = new Complex(6, 8);
@@ -388,10 +326,6 @@ console.log(c.toString()); // "1+3*i"
 
 Raises a complex number to one or more real or complex exponents.
 
-\[
-c^w=e^{w\log(c)}
-\]
-
 ```js
 const c = new Complex(2, 3);
 
@@ -410,10 +344,6 @@ c.pow(new Complex(1, 2));
 
 Calculates the nth root of a complex number.
 
-\[
-\sqrt[n]{c}=z^{1/n}e^{i\phi/n}
-\]
-
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `n` | `number` | `2` | Root degree |
@@ -430,10 +360,10 @@ const fourthRoot = c.nthr(4);
 Converts a complex number into a string.
 
 ```js
-new Complex(3, 4).toString();  // "3+4*i"
-new Complex(3, -4).toString(); // "3-4*i"
-new Complex(0, 4).toString();  // "4*i"
-new Complex(0, -4).toString();// "-4*i"
+new Complex(3, 4).toString();   // "3+4*i"
+new Complex(3, -4).toString();  // "3-4*i"
+new Complex(0, 4).toString();   // "4*i"
+new Complex(0, -4).toString(); // "-4*i"
 ```
 
 ### `toFixed(n)`
@@ -521,7 +451,7 @@ const c2 = Complex.deserialize(json);
 
 Accepts either a JSON string or an object.
 
-Returns a `Complex` instance for valid input, or a `TypeError` object for invalid input.
+Returns a `Complex` instance for valid input, or a `TypeError` object for structurally invalid input. Invalid JSON strings can also cause `JSON.parse()` to throw.
 
 ## Static Methods
 
@@ -539,10 +469,6 @@ const zero = Complex.zero();
 
 Creates a complex number from polar coordinates.
 
-\[
-a=z\cos(\phi),\qquad b=z\sin(\phi)
-\]
-
 | Parameter | Type | Description |
 |---|---|---|
 | `z` | `number` | Magnitude |
@@ -557,10 +483,6 @@ Cartesian components are rounded to 13 decimal places.
 ### `Complex.twiddle(K, N)`
 
 Creates an FFT twiddle factor.
-
-\[
-W_N^K=e^{-2\pi iK/N}
-\]
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -715,7 +637,7 @@ This allows complex numbers to participate in Extended Array Programming operati
 
 | Method | Returns | Description |
 |---|---|---|
-| `isComplex()` | `true` | Identifies a complex number |
+| `isComplex()` | `boolean` | Identifies a complex number |
 | `toString()` | `string` | String representation |
 | `serialize()` | `string` | JSON serialization |
 | `toFixed(n)` | `this` | Decimal rounding |
